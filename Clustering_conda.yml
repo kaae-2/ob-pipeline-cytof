@@ -58,7 +58,7 @@ metric_collectors:
   software_environment: metrics_r
   repository:
     url: https://github.com/kaae-2/ob-metrics-collectors.git
-    commit: 18037f2eec9df3dea085486701007a8dc0f56f11
+    commit: 5deff063cc043a3c2c8277549347b25291856c3b
   inputs:
   - metrics.scores
   - data.metadata
@@ -439,16 +439,16 @@ stages:
     - data.test_matrix
     - data.metadata
   modules:
-  # - id: cydefine
-  #   name: cyDefine
-  #   software_environment: cydefine
-  #   repository:
-  #     url: https://github.com/kaae-2/ob-pipeline-cydefine
-  #     commit: 6e9d45c3a1c77dd146b965c79aef22bfd5b8410b
-  #   parameters:
-  #   - values:
-  #     - --seed
-  #     - '332'
+  - id: cydefine
+    name: cyDefine
+    software_environment: cydefine
+    repository:
+      url: https://github.com/kaae-2/ob-pipeline-cydefine
+      commit: 6e9d45c3a1c77dd146b965c79aef22bfd5b8410b
+    parameters:
+    - values:
+      - --seed
+      - '332'
   - id: dgcytof
     name: DGCyTOF
     software_environment: dgcytof
@@ -525,7 +525,7 @@ stages:
     software_environment: py
     repository:
       url: https://github.com/kaae-2/ob-pipeline-metrics
-      commit: 6b157cb0112f54e9445354b70eca907814220bc7
+      commit: 8c1f57948184c7f37a86fbe4179291b5d454b86d
     parameters:
     - values:
       - --metric
@@ -533,6 +533,7 @@ stages:
   inputs:
   - entries:
     - analysis.prediction
+    - data.test_matrix
     - data.true_labels
     - data.metadata
   outputs:
